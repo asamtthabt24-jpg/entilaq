@@ -15,8 +15,8 @@
 </script>
 <style>
   :root {
-    --slate-dark: rgba(20, 28, 38, 0.94);
-    --slate-panel: rgba(28, 39, 52, 0.96);
+    --slate-dark: rgba(16, 23, 32, 0.94);
+    --slate-panel: rgba(24, 34, 46, 0.96);
     --gold: #eab308;
     --gold-light: #fef08a;
     --border-subtle: rgba(255, 255, 255, 0.14);
@@ -25,101 +25,104 @@
     --success: #22c55e;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; user-select: none; }
-  body { overflow: hidden; background: #06101d; color: #f1f5f9; }
+  body { overflow: hidden; background: #050d18; color: #f1f5f9; }
   #canvas-container { position: fixed; inset: 0; z-index: 1; }
 
-  /* --- Top Settlers-Style Bar --- */
+  /* --- Top Settlers HUD Bar --- */
   #top-bar {
-    position: fixed; top: 0; left: 0; right: 0; height: 42px; z-index: 20;
-    background: linear-gradient(180deg, rgba(15, 22, 31, 0.98), rgba(24, 34, 46, 0.92));
+    position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 20;
+    background: linear-gradient(180deg, rgba(12, 18, 26, 0.98), rgba(20, 29, 40, 0.92));
     border-bottom: 1px solid rgba(234, 179, 8, 0.35);
-    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.65);
   }
-  .top-group { display: flex; align-items: center; gap: 6px; }
+  .top-group { display: flex; align-items: center; gap: 7px; }
   .stat-chip {
-    display: flex; align-items: center; gap: 5px; background: rgba(10, 15, 22, 0.7);
-    border: 1px solid var(--border-subtle); border-radius: 6px; padding: 2px 9px;
-    font-size: 0.82rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px; background: rgba(9, 14, 20, 0.78);
+    border: 1px solid var(--border-subtle); border-radius: 7px; padding: 3px 10px;
+    font-size: 0.84rem; font-weight: 800; color: #f8fafc;
   }
-  .stat-chip svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .stat-chip svg { width: 17px; height: 17px; flex-shrink: 0; }
 
   .vs-badge {
-    display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.9);
-    border: 1px solid var(--gold); border-radius: 8px; padding: 2px 12px;
-    font-weight: 900; font-size: 0.82rem; color: var(--gold-light);
+    display: flex; align-items: center; gap: 10px; background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--gold); border-radius: 9px; padding: 3px 14px;
+    font-weight: 900; font-size: 0.84rem; color: var(--gold-light);
+    box-shadow: 0 0 14px rgba(234, 179, 8, 0.2);
   }
 
   /* --- Minimap Bottom Left --- */
   #minimap-box {
-    position: fixed; bottom: 12px; left: 12px; width: 148px; height: 148px; z-index: 20;
-    background: #0b192c; border: 2px solid #475569; border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.7); overflow: hidden;
+    position: fixed; bottom: 12px; left: 12px; width: 154px; height: 154px; z-index: 20;
+    background: #071526; border: 2px solid #475569; border-radius: 12px;
+    box-shadow: 0 8px 26px rgba(0,0,0,0.75); overflow: hidden;
   }
   #minimap-canvas { width: 100%; height: 100%; display: block; }
   .minimap-label {
-    position: absolute; bottom: 4px; right: 6px; font-size: 0.65rem;
-    background: rgba(0,0,0,0.65); padding: 1px 6px; border-radius: 4px; color: #cbd5e1;
+    position: absolute; bottom: 5px; right: 7px; font-size: 0.66rem; font-weight: 700;
+    background: rgba(0,0,0,0.72); padding: 1px 7px; border-radius: 4px; color: #e2e8f0;
   }
 
-  /* --- Bottom Settlers Construction & Command Dock --- */
+  /* --- Bottom Settlers Construction Dock --- */
   #bottom-dock {
     position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 20;
-    width: min(760px, calc(100vw - 330px));
-    background: var(--slate-dark); border: 1px solid rgba(234, 179, 8, 0.4);
-    border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.75); overflow: visible;
+    width: min(790px, calc(100vw - 340px));
+    background: var(--slate-dark); border: 1px solid rgba(234, 179, 8, 0.42);
+    border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.8);
   }
   .dock-tabs {
-    display: flex; align-items: center; background: rgba(12, 18, 26, 0.95);
-    border-bottom: 1px solid var(--border-subtle); border-radius: 10px 10px 0 0;
-    padding: 0 10px; height: 34px; gap: 6px;
+    display: flex; align-items: center; background: rgba(10, 15, 22, 0.96);
+    border-bottom: 1px solid var(--border-subtle); border-radius: 12px 12px 0 0;
+    padding: 0 12px; height: 36px; gap: 8px;
   }
   .dock-title {
-    font-size: 0.82rem; font-weight: 800; color: var(--gold); margin-left: 12px;
-    letter-spacing: 0.5px;
+    font-size: 0.82rem; font-weight: 900; color: var(--gold); margin-left: 14px;
+    letter-spacing: 0.8px;
   }
   .tab-btn {
-    background: transparent; border: none; color: #94a3b8; padding: 4px 12px;
-    font-size: 0.78rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
+    background: transparent; border: none; color: #94a3b8; padding: 5px 14px;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
     transition: 0.2s;
   }
-  .tab-btn.active { color: #fff; border-bottom-color: var(--gold); background: rgba(255,255,255,0.05); }
+  .tab-btn.active { color: #fff; border-bottom-color: var(--gold); background: rgba(255,255,255,0.06); }
 
   .cards-grid {
-    display: flex; gap: 8px; padding: 10px; overflow-x: auto; justify-content: center;
+    display: flex; gap: 9px; padding: 10px 12px; overflow-x: auto; justify-content: center;
   }
   .build-card {
-    width: 86px; flex-shrink: 0; background: linear-gradient(180deg, #263547, #18222f);
-    border: 1px solid #475569; border-radius: 6px; padding: 6px 4px;
+    width: 92px; flex-shrink: 0; background: linear-gradient(180deg, #273649, #17212e);
+    border: 1px solid #475569; border-radius: 8px; padding: 6px;
     display: flex; flex-direction: column; align-items: center; cursor: pointer;
-    position: relative; transition: all 0.15s;
+    position: relative; transition: all 0.16s ease;
   }
   .build-card:hover {
-    border-color: var(--gold); transform: translateY(-3px);
-    box-shadow: 0 4px 14px rgba(234, 179, 8, 0.3);
+    border-color: var(--gold); transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(234, 179, 8, 0.32);
   }
   .card-badge {
-    position: absolute; top: 3px; right: 4px; background: rgba(0,0,0,0.7);
-    color: #e2e8f0; font-size: 0.65rem; font-weight: 800; padding: 0 5px; border-radius: 3px;
+    position: absolute; top: 4px; right: 5px; background: rgba(0,0,0,0.78);
+    color: var(--gold-light); font-size: 0.66rem; font-weight: 800; padding: 0 5px; border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.12);
   }
   .card-art {
-    width: 52px; height: 46px; display: grid; place-items: center;
-    background: rgba(15, 23, 42, 0.6); border-radius: 4px; margin-bottom: 4px;
+    width: 60px; height: 50px; display: grid; place-items: center;
+    background: radial-gradient(circle, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; margin-bottom: 5px;
   }
-  .card-art svg { width: 34px; height: 34px; }
-  .card-name { font-size: 0.72rem; font-weight: 700; color: #f8fafc; text-align: center; line-height: 1.2; }
+  .card-art svg { width: 42px; height: 42px; }
+  .card-name { font-size: 0.74rem; font-weight: 800; color: #f8fafc; text-align: center; line-height: 1.2; }
 
-  /* --- Floating Tooltip Card (Like "Pirate Hut" in image) --- */
+  /* --- Floating Tooltip Card --- */
   #tooltip-card {
-    position: fixed; bottom: 145px; left: 50%; transform: translateX(-50%); z-index: 25;
-    width: 240px; background: var(--slate-panel); border: 1px solid #64748b;
-    border-radius: 8px; padding: 10px 12px; pointer-events: none;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.8); display: none;
+    position: fixed; bottom: 152px; left: 50%; transform: translateX(-50%); z-index: 25;
+    width: 255px; background: var(--slate-panel); border: 1px solid var(--gold);
+    border-radius: 10px; padding: 11px 14px; pointer-events: none;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.85); display: none;
   }
   #tooltip-card.visible { display: block; }
-  .tt-title { font-size: 0.92rem; font-weight: 800; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 4px; margin-bottom: 6px; }
-  .tt-prod { font-size: 0.78rem; color: var(--accent-blue); margin-bottom: 6px; }
-  .tt-costs { display: flex; gap: 10px; font-size: 0.78rem; font-weight: 700; color: var(--gold-light); }
+  .tt-title { font-size: 0.94rem; font-weight: 900; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.14); padding-bottom: 5px; margin-bottom: 6px; }
+  .tt-prod { font-size: 0.8rem; color: var(--accent-blue); margin-bottom: 6px; font-weight: 600; }
+  .tt-costs { font-size: 0.8rem; font-weight: 800; color: var(--gold-light); }
 
   /* --- Right Action Sail Button --- */
   #sail-panel {
@@ -129,45 +132,45 @@
   .sail-btn {
     background: linear-gradient(135deg, #d97706, #92400e);
     border: 2px solid var(--gold-light); border-radius: 12px;
-    padding: 10px 16px; color: #fff; font-weight: 900; font-size: 0.88rem;
+    padding: 11px 18px; color: #fff; font-weight: 900; font-size: 0.9rem;
     cursor: pointer; display: flex; align-items: center; gap: 8px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.6); transition: 0.2s;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.65); transition: 0.2s;
   }
   .sail-btn:hover { transform: scale(1.04); filter: brightness(1.1); }
 
-  /* --- Toast & Trade Modal --- */
+  /* --- Toast & Modal --- */
   #toast {
-    position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 40;
-    background: rgba(15, 23, 42, 0.92); border: 1px solid var(--gold);
-    padding: 6px 18px; border-radius: 8px; font-size: 0.84rem; font-weight: 700;
+    position: fixed; top: 56px; left: 50%; transform: translateX(-50%); z-index: 40;
+    background: rgba(15, 23, 42, 0.94); border: 1px solid var(--gold);
+    padding: 7px 20px; border-radius: 9px; font-size: 0.86rem; font-weight: 700;
     color: var(--gold-light); opacity: 0; transition: opacity 0.25s; pointer-events: none;
   }
   #toast.show { opacity: 1; }
 
   .modal-overlay {
-    position: fixed; inset: 0; z-index: 50; background: rgba(5, 10, 18, 0.8);
+    position: fixed; inset: 0; z-index: 50; background: rgba(5, 10, 18, 0.82);
     backdrop-filter: blur(6px); display: none; place-items: center; padding: 16px;
   }
   .modal-overlay.active { display: grid; }
   .modal-box {
-    width: 100%; max-width: 420px; background: var(--slate-panel);
-    border: 1px solid var(--gold); border-radius: 14px; padding: 20px;
+    width: 100%; max-width: 430px; background: var(--slate-panel);
+    border: 1px solid var(--gold); border-radius: 14px; padding: 22px;
   }
   .trade-row {
     display: flex; justify-content: space-between; align-items: center;
-    background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin: 8px 0;
+    background: rgba(0,0,0,0.34); padding: 10px 12px; border-radius: 8px; margin: 9px 0;
   }
-  .btn-sm { padding: 5px 12px; border-radius: 6px; border: none; font-weight: 800; cursor: pointer; font-size: 0.78rem; }
+  .btn-sm { padding: 6px 13px; border-radius: 7px; border: none; font-weight: 800; cursor: pointer; font-size: 0.8rem; }
 
-  /* Start Overlay */
+  /* Start Screen */
   #start-screen {
     position: fixed; inset: 0; z-index: 100;
-    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.72), #040812 92%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at center, rgba(15, 23, 42, 0.68), #040812 92%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
   }
   .hero-title {
-    font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 900; color: var(--gold);
-    text-shadow: 0 4px 24px rgba(234, 179, 8, 0.45); margin-bottom: 8px;
+    font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 900; color: var(--gold);
+    text-shadow: 0 4px 26px rgba(234, 179, 8, 0.5); margin-bottom: 10px;
   }
 </style>
 </head>
@@ -178,42 +181,42 @@
 <!-- Start Screen -->
 <div id="start-screen">
   <h1 class="hero-title">مثلث برمودا والجزر الاثنا عشر</h1>
-  <p style="color:#cbd5e1; max-width:460px; margin-bottom:24px; font-size:0.95rem;">
-    ابنِ مستوطنة القراصنة، شقّ الطرق الترابية، حرّك المستوطنين لجمع الأخشاب والحجارة، وأبحر بين الجزر للسيطرة على الأرخبيل!
+  <p style="color:#e2e8f0; max-width:480px; margin-bottom:26px; font-size:1rem; line-height:1.6;">
+    ابنِ مستوطنة القراصنة، شقّ الطرق الترابية، حرّك المستوطنين لجمع الأخشاب والحجارة، وأبحر بسفينتك بين الجزر الاثنتي عشرة!
   </p>
-  <button class="sail-btn" id="btn-start" style="font-size:1.1rem; padding:12px 34px;">ابدأ بناء المستوطنة</button>
+  <button class="sail-btn" id="btn-start" style="font-size:1.12rem; padding:13px 36px;">⚓ ابدأ بناء المستوطنة</button>
 </div>
 
 <!-- Top Settlers HUD -->
 <div id="top-bar">
   <div class="top-group">
     <div class="stat-chip" title="الريال الذهبي">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#eab308" stroke="#fef08a" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#a16207" stroke-width="1.5"/></svg>
       <span id="res-gold">650</span>
     </div>
     <div class="stat-chip" title="الأخشاب">
-      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="4" rx="2" fill="#b45309"/><rect x="4" y="13" width="16" height="4" rx="2" fill="#92400e"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="4.5" rx="2" fill="#b45309" stroke="#fde68a" stroke-width="0.8"/><rect x="4" y="13" width="16" height="4.5" rx="2" fill="#78350f" stroke="#fde68a" stroke-width="0.8"/></svg>
       <span id="res-wood">140</span>
     </div>
     <div class="stat-chip" title="الحجارة">
-      <svg viewBox="0 0 24 24"><polygon points="6,18 4,11 10,6 18,8 20,16 14,19" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1.5"/></svg>
+      <svg viewBox="0 0 24 24"><polygon points="6,19 4,11 10,6 18,8 20,17 14,20" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.3"/></svg>
       <span id="res-stone">90</span>
     </div>
     <div class="stat-chip" title="المؤن">
-      <svg viewBox="0 0 24 24"><path d="M5 12h14l-2 7H7l-2-7z" fill="#ea580c"/><path d="M12 5c3 2 5 4 5 7H7c0-3 2-5 5-7z" fill="#84cc16"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="14" rx="3" fill="#b45309" stroke="#fcd34d" stroke-width="1.3"/><line x1="6" y1="10" x2="18" y2="10" stroke="#451a03" stroke-width="2"/><line x1="6" y1="16" x2="18" y2="16" stroke="#451a03" stroke-width="2"/></svg>
       <span id="res-food">110</span>
     </div>
   </div>
 
   <div class="vs-badge">
-    <span>🏴‍☠️ مستوطنتك (<span id="res-pop">12</span>/58)</span>
+    <span>🏴‍☠️ مستوطنتك (<span id="res-pop">14</span>/58)</span>
     <span style="color:#ef4444;">VS</span>
     <span>💀 لعنة برمودا</span>
   </div>
 
   <div class="top-group">
     <div class="stat-chip" title="الجيش">
-      <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z" fill="#38bdf8"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.2"/></svg>
       <span id="res-army">4</span>
     </div>
     <button class="stat-chip" style="cursor:pointer;" onclick="window.game.cycleCamera()" title="تبديل الكاميرا">🎥 منظور</button>
@@ -222,7 +225,7 @@
 
 <div id="toast"></div>
 
-<!-- Floating Tooltip (Settlers Style) -->
+<!-- Floating Tooltip Card -->
 <div id="tooltip-card">
   <div class="tt-title" id="tt-name">كوخ قراصنة</div>
   <div class="tt-prod" id="tt-prod">يُنتج: مستوطنين وعمال</div>
@@ -231,7 +234,7 @@
 
 <!-- Minimap -->
 <div id="minimap-box">
-  <canvas id="minimap-canvas" width="148" height="148"></canvas>
+  <canvas id="minimap-canvas" width="154" height="154"></canvas>
   <div class="minimap-label">خريطة الجزر الـ 12</div>
 </div>
 
@@ -260,7 +263,7 @@
       <h3 style="color:var(--gold); font-weight:900;" id="modal-island-title">ميناء الجزيرة</h3>
       <button class="btn-sm" style="background:#334155; color:#fff;" onclick="window.game.closeModal()">✕</button>
     </div>
-    <p id="modal-island-desc" style="font-size:0.82rem; color:#cbd5e1; margin-bottom:12px;"></p>
+    <p id="modal-island-desc" style="font-size:0.84rem; color:#cbd5e1; margin-bottom:12px;"></p>
     <div id="modal-trade-list"></div>
     <div style="margin-top:14px; display:flex; justify-content:space-between;">
       <button class="btn-sm" id="btn-buy-outpost" style="background:#0284c7; color:#fff; padding:8px 14px;">امتلاك دكان (250 ريال)</button>
@@ -273,137 +276,385 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-// --- Build Catalog (Inspired by Settlers New Allies) ---
+// --- Procedural Canvas Textures for Rich Surface Details ---
+function makeProceduralTexture(type) {
+  const cv = document.createElement('canvas');
+  cv.width = 256; cv.height = 256;
+  const ctx = cv.getContext('2d');
+
+  if (type === 'wood') {
+    ctx.fillStyle = '#5c2d12';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 16; i++) {
+      const y = i * 16;
+      ctx.fillStyle = i % 2 === 0 ? '#6e3717' : '#4a220c';
+      ctx.fillRect(0, y, 256, 14);
+      ctx.fillStyle = '#2d1305';
+      ctx.fillRect(0, y + 14, 256, 2);
+    }
+    for (let n = 0; n < 300; n++) {
+      ctx.fillStyle = 'rgba(0,0,0,0.12)';
+      ctx.fillRect(Math.random() * 256, Math.random() * 256, 18, 1);
+    }
+  } else if (type === 'grass') {
+    ctx.fillStyle = '#4a7c23';
+    ctx.fillRect(0, 0, 256, 256);
+    const tones = ['#5a922c', '#3d691b', '#6ba336', '#769c38'];
+    for (let i = 0; i < 1800; i++) {
+      ctx.fillStyle = tones[i % tones.length];
+      ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 3);
+    }
+    // Wildflowers
+    for (let f = 0; f < 45; f++) {
+      ctx.fillStyle = f % 2 === 0 ? '#fef08a' : '#ffffff';
+      ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+    }
+  } else if (type === 'sand') {
+    ctx.fillStyle = '#e7cf8e';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1400; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(180,145,75,0.28)' : 'rgba(255,250,230,0.35)';
+      ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+    }
+  } else if (type === 'road') {
+    ctx.fillStyle = '#c49a6c';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 400; i++) {
+      ctx.fillStyle = i % 3 === 0 ? '#8c6b4a' : '#dfb98e';
+      ctx.beginPath();
+      ctx.arc(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (type === 'stone') {
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(0, 0, 256, 256);
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 6; c++) {
+        ctx.fillStyle = (r + c) % 2 === 0 ? '#78889c' : '#526175';
+        ctx.fillRect(c * 43 + (r % 2) * 15, r * 32, 40, 29);
+      }
+    }
+  } else if (type === 'sail') {
+    ctx.fillStyle = '#f5ebd6';
+    ctx.fillRect(0, 0, 256, 256);
+    // Stitches & patches
+    ctx.strokeStyle = 'rgba(120, 90, 50, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, 220, 220);
+    // Pirate Skull Emblem
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(128, 115, 28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(114, 136, 28, 16);
+    ctx.fillStyle = '#f5ebd6';
+    ctx.beginPath(); ctx.arc(118, 114, 6, 0, Math.PI * 2); ctx.arc(138, 114, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(92, 162); ctx.lineTo(164, 134); ctx.moveTo(164, 162); ctx.lineTo(92, 134); ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+const TEX = {
+  wood: makeProceduralTexture('wood'),
+  grass: makeProceduralTexture('grass'),
+  sand: makeProceduralTexture('sand'),
+  road: makeProceduralTexture('road'),
+  stone: makeProceduralTexture('stone'),
+  sail: makeProceduralTexture('sail')
+};
+
+// --- Rich Illustrated SVG Icons for Dock Cards ---
 const CATALOG = {
   buildings: [
-    { id: 'road', name: 'طريق ترابي', prod: 'يسرّع حركة المستوطنين', wood: 10, stone: 0, count: 1,
-      icon: `<path d="M4 18 L10 6 L16 6 L20 18 Z" fill="#d97706" stroke="#fde68a" stroke-width="1.5"/>` },
-    { id: 'lumber', name: 'معسكر حطّابين', prod: 'يُنتج: +6 خشب تلقائياً', wood: 35, stone: 10, count: 1,
-      icon: `<polygon points="12,4 4,19 20,19" fill="#92400e" stroke="#f59e0b" stroke-width="1.5"/><line x1="12" y1="4" x2="12" y2="19" stroke="#fde68a"/>` },
-    { id: 'quarry', name: 'مقلع حجارة', prod: 'يُنتج: +5 حجر تلقائياً', wood: 40, stone: 15, count: 0,
-      icon: `<polygon points="5,19 8,9 15,7 20,19" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/>` },
-    { id: 'tavern', name: 'حانة القراصنة', prod: 'تُنتج: مؤن وذهب (+15 ريال)', wood: 55, stone: 25, count: 0,
-      icon: `<rect x="5" y="10" width="14" height="9" fill="#b45309"/><polygon points="3,10 12,4 21,10" fill="#dc2626"/>` },
-    { id: 'tower', name: 'برج مراقبة', prod: 'يكشف ويقصف الأعداء', wood: 50, stone: 35, count: 0,
-      icon: `<path d="M8 20 L9 7 L15 7 L16 20 Z" fill="#78350f" stroke="#fde68a" stroke-width="1.3"/><rect x="7" y="4" width="10" height="3" fill="#eab308"/>` },
-    { id: 'hut', name: 'كوخ قراصنة', prod: 'يزيد السكان والمستوطنين', wood: 30, stone: 15, count: 2,
-      icon: `<path d="M5 19 V11 L12 5 L19 11 V19 Z" fill="#d97706" stroke="#fff" stroke-width="1.2"/>` }
+    { id: 'road', name: 'طريق ترابي', prod: 'يربط المباني ويسرّع المستوطنين', wood: 10, stone: 0, count: 2,
+      icon: `<path d="M5 20 C8 14, 6 9, 10 4 L15 4 C12 9, 14 14, 19 20 Z" fill="#c49a6c" stroke="#fde68a" stroke-width="1.2"/>
+             <circle cx="11" cy="14" r="1.2" fill="#78350f"/><circle cx="13" cy="9" r="1" fill="#78350f"/>` },
+    { id: 'lumber', name: 'معسكر حطّابين', prod: 'يُنتج: +6 أخشاب تلقائياً', wood: 35, stone: 10, count: 1,
+      icon: `<polygon points="12,4 3,19 21,19" fill="#92400e" stroke="#fde68a" stroke-width="1.2"/>
+             <polygon points="12,7 6,19 18,19" fill="#b45309"/>
+             <circle cx="18" cy="18" r="2.2" fill="#d97706" stroke="#451a03" stroke-width="1"/>
+             <circle cx="15" cy="19" r="2.2" fill="#d97706" stroke="#451a03" stroke-width="1"/>` },
+    { id: 'quarry', name: 'مقلع حجارة', prod: 'يُنتج: +5 حجارة تلقائياً', wood: 40, stone: 15, count: 1,
+      icon: `<polygon points="4,20 7,10 14,6 20,12 21,20" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
+             <line x1="12" y1="5" x2="19" y2="12" stroke="#eab308" stroke-width="2"/>
+             <line x1="17" y1="6" x2="11" y2="14" stroke="#92400e" stroke-width="2"/>` },
+    { id: 'tavern', name: 'حانة القراصنة', prod: 'تُنتج: +15 ريال ومؤن', wood: 55, stone: 25, count: 1,
+      icon: `<rect x="5" y="11" width="14" height="9" fill="#78350f" stroke="#fde68a" stroke-width="1"/>
+             <polygon points="3,11 12,4 21,11" fill="#b91c1c" stroke="#fca5a5" stroke-width="1"/>
+             <rect x="10" y="14" width="4" height="6" fill="#451a03"/>
+             <circle cx="12" cy="8.5" r="1.5" fill="#fde047"/>` },
+    { id: 'tower', name: 'برج مراقبة', prod: 'يكشف البحر ويقصف الأعداء', wood: 50, stone: 35, count: 0,
+      icon: `<path d="M8 21 L9.5 8 L14.5 8 L16 21 Z" fill="#64748b" stroke="#e2e8f0" stroke-width="1.1"/>
+             <rect x="7" y="4" width="10" height="4" rx="1" fill="#b45309" stroke="#fde68a" stroke-width="1"/>
+             <line x1="12" y1="4" x2="12" y2="1" stroke="#fff" stroke-width="1.2"/>
+             <polygon points="12,1 16,2.5 12,4" fill="#ef4444"/>` },
+    { id: 'hut', name: 'كوخ قراصنة', prod: 'يزيد عدد السكان والعمّال', wood: 30, stone: 15, count: 3,
+      icon: `<rect x="6" y="12" width="12" height="8" fill="#92400e" stroke="#fde68a" stroke-width="1"/>
+             <polygon points="4,12 12,5 20,12" fill="#d97706" stroke="#fef08a" stroke-width="1.1"/>
+             <rect x="10.5" y="15" width="3" height="5" fill="#291509"/>` }
   ],
   military: [
     { id: 'buccaneer', name: 'قرصان مبارز', prod: 'مقاتل سريع بسيف معقوف', gold: 60, food: 20, count: 2,
-      icon: `<circle cx="12" cy="7" r="4" fill="#38bdf8"/><path d="M6 20c0-4 3-6 6-6s6 2 6 6" stroke="#38bdf8" stroke-width="2.5" fill="none"/>` },
-    { id: 'gunner', name: 'رامي بندقية', prod: 'هجوم بعيد المدى', gold: 95, food: 30, count: 1,
-      icon: `<circle cx="12" cy="7" r="4" fill="#f59e0b"/><line x1="5" y1="15" x2="20" y2="12" stroke="#e2e8f0" stroke-width="2.5"/>` },
-    { id: 'captainGuard', name: 'حارس مدرع', prod: 'درع ثقيل ودفاع عالٍ', gold: 140, food: 45, count: 1,
-      icon: `<path d="M12 3l7 3v6c0 5-7 9-7 9s-7-4-7-9V6l7-3z" fill="#eab308"/>` }
+      icon: `<path d="M5 9 Q12 4 19 9 L17 11 L7 11 Z" fill="#1e293b" stroke="#eab308" stroke-width="1"/>
+             <circle cx="12" cy="14" r="3.5" fill="#f1c27d"/>
+             <path d="M18 6 Q21 12 17 18" stroke="#e2e8f0" stroke-width="2" fill="none"/>` },
+    { id: 'gunner', name: 'رامي بندقية', prod: 'هجوم ناري بعيد المدى', gold: 95, food: 30, count: 1,
+      icon: `<circle cx="10" cy="9" r="3.5" fill="#f1c27d"/>
+             <path d="M6 7 Q10 4 14 7" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+             <line x1="5" y1="16" x2="21" y2="12" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>` },
+    { id: 'captainGuard', name: 'قبطان مدرع', prod: 'درع ثقيل وقوة هجومية عالية', gold: 140, food: 45, count: 1,
+      icon: `<path d="M12 3 L19 6 V12 C19 17 12 21 12 21 C12 21 5 17 5 12 V6 Z" fill="#b91c1c" stroke="#eab308" stroke-width="1.5"/>
+             <circle cx="12" cy="11" r="2.5" fill="#fef08a"/>` }
   ]
 };
 
-// --- Detailed Pirate Character Builder ---
-function createPirateUnit(role) {
+// --- Detailed Multi-Part 3D Models ---
+function createShipwreckHQ() {
+  const hq = new THREE.Group();
+  const woodMat = new THREE.MeshStandardMaterial({ map: TEX.wood, roughness: 0.78 });
+  const darkTrim = new THREE.MeshStandardMaterial({ color: 0x2b1205, roughness: 0.85 });
+  const sailMat = new THREE.MeshStandardMaterial({ map: TEX.sail, side: THREE.DoubleSide, roughness: 0.65 });
+  const glowWindow = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+
+  // Lower Stone Foundation
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.75, 2.05, 0.45, 10),
+    new THREE.MeshStandardMaterial({ map: TEX.stone, roughness: 0.9 })
+  );
+  base.position.y = 0.2; base.receiveShadow = true;
+  hq.add(base);
+
+  // Main Tilted Pirate Ship Hull
+  const hullGroup = new THREE.Group();
+  hullGroup.position.set(0, 0.8, 0);
+  hullGroup.rotation.z = 0.14;
+  hullGroup.rotation.y = -0.35;
+
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.95, 3.8), woodMat);
+  hull.castShadow = true;
+  hullGroup.add(hull);
+
+  // Curved Bow & Stern
+  const bow = new THREE.Mesh(new THREE.ConeGeometry(0.88, 1.4, 4), woodMat);
+  bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4;
+  bow.position.set(0, 0.05, 2.4);
+  const bowsprit = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 1.5), darkTrim);
+  bowsprit.rotation.x = Math.PI * 0.38;
+  bowsprit.position.set(0, 0.55, 3.0);
+  hullGroup.add(bow, bowsprit);
+
+  // Wooden Ribs & Side Cannons
+  for (let z = -1.3; z <= 1.3; z += 0.65) {
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(1.78, 1.05, 0.12), darkTrim);
+    rib.position.set(0, 0, z);
+    hullGroup.add(rib);
+
+    const cannon = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.45, 8), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8 }));
+    cannon.rotation.z = Math.PI / 2;
+    cannon.position.set(0.9, 0.15, z);
+    hullGroup.add(cannon);
+  }
+
+  // Captain's Cabin with Glowing Lantern Windows
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.95, 1.4), woodMat);
+  cabin.position.set(0, 0.88, -1.0);
+  cabin.castShadow = true;
+  const cabinRoof = new THREE.Mesh(new THREE.ConeGeometry(1.15, 0.65, 4), darkTrim);
+  cabinRoof.rotation.y = Math.PI / 4;
+  cabinRoof.position.set(0, 1.65, -1.0);
+  hullGroup.add(cabin, cabinRoof);
+
+  [-0.35, 0.35].forEach(wx => {
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.28), glowWindow);
+    win.position.set(wx, 0.92, -1.72);
+    win.rotation.y = Math.PI;
+    hullGroup.add(win);
+  });
+
+  // Main Mast, Crossbeam & Pirate Sail
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 3.8, 8), darkTrim);
+  mast.position.set(0, 2.1, 0.4);
+  const yard = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 6), darkTrim);
+  yard.rotation.z = Math.PI / 2;
+  yard.position.set(0, 3.1, 0.4);
+
+  const sailGeo = new THREE.PlaneGeometry(2.0, 1.8, 10, 10);
+  const pos = sailGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    pos.setZ(i, Math.cos((x / 2.0) * Math.PI) * 0.32 - Math.abs(y) * 0.08);
+  }
+  sailGeo.computeVertexNormals();
+  const sail = new THREE.Mesh(sailGeo, sailMat);
+  sail.position.set(0, 2.2, 0.52);
+
+  // Crows Nest & Flag
+  const nest = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.22, 8), darkTrim);
+  nest.position.set(0, 3.45, 0.4);
+  const flag = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.35, 0.65), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+  flag.position.set(0, 3.9, 0.1);
+
+  hullGroup.add(mast, yard, sail, nest, flag);
+  hq.add(hullGroup);
+
+  // Wooden Entrance Gangplank & Supply Barrels
+  const plank = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.1, 1.3), woodMat);
+  plank.position.set(0.3, 0.45, 1.65);
+  plank.rotation.x = 0.25;
+  hq.add(plank);
+
+  for (let b = 0; b < 3; b++) {
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.34, 10), woodMat);
+    barrel.position.set(-1.1 + b * 0.32, 0.55, 1.2 + (b % 2) * 0.25);
+    hq.add(barrel);
+  }
+
+  return hq;
+}
+
+function createSettlementBuilding(type) {
   const grp = new THREE.Group();
-  const styles = {
-    buccaneer:    { coat: 0x1d4ed8, sash: 0xef4444, hat: true,  scale: 1.0 },
-    gunner:       { coat: 0x15803d, sash: 0xf59e0b, hat: true,  scale: 1.0 },
-    captainGuard: { coat: 0x991b1b, sash: 0xeab308, hat: true,  scale: 1.18 },
-    settler:      { coat: 0xd97706, sash: 0xfef3c7, hat: false, scale: 0.78 },
-    skeleton:     { coat: 0xe2e8f0, sash: 0x4c1d95, hat: false, scale: 1.05, undead: true }
-  };
-  const st = styles[role] || styles.buccaneer;
+  const woodMat = new THREE.MeshStandardMaterial({ map: TEX.wood, roughness: 0.8 });
+  const stoneMat = new THREE.MeshStandardMaterial({ map: TEX.stone, roughness: 0.85 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: type === 'tavern' ? 0x991b1b : 0xb45309, roughness: 0.7 });
 
-  const coatMat = new THREE.MeshStandardMaterial({ color: st.coat, roughness: 0.5 });
-  const sashMat = new THREE.MeshStandardMaterial({ color: st.sash, roughness: 0.4, metalness: 0.3 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: st.undead ? 0xf8fafc : 0xe0ac69, roughness: 0.6 });
+  if (type === 'tower') {
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.58, 1.4, 8), stoneMat);
+    base.position.y = 0.7; base.castShadow = true;
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.25, 1.15), woodMat);
+    deck.position.y = 1.5;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.85, 0.65, 4), roofMat);
+    roof.rotation.y = Math.PI / 4; roof.position.y = 2.05;
+    grp.add(base, deck, roof);
+  } else if (type === 'quarry') {
+    for (let r = 0; r < 4; r++) {
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.35 + (r % 2) * 0.15, 0), stoneMat);
+      rock.position.set((r - 1.5) * 0.32, 0.3 + (r % 2) * 0.12, (r % 2 - 0.5) * 0.3);
+      rock.castShadow = true;
+      grp.add(rock);
+    }
+    const crane = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, 0.1), woodMat);
+    crane.position.set(0.3, 0.55, 0.2); crane.rotation.z = 0.35;
+    grp.add(crane);
+  } else {
+    // Detailed Pirate Hut / Tavern / Lumber Camp
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.65, 0.9), type === 'tavern' ? stoneMat : woodMat);
+    walls.position.y = 0.35; walls.castShadow = true;
 
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.7, 10), coatMat);
-  body.position.y = 0.7; body.castShadow = true;
-  const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.29, 0.14, 10), sashMat);
-  sash.position.y = 0.52;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.88, 0.58, 4), roofMat);
+    roof.rotation.y = Math.PI / 4;
+    roof.position.y = 0.95; roof.castShadow = true;
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), skinMat);
-  head.position.y = 1.25; head.castShadow = true;
-  grp.add(body, sash, head);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.42, 0.06), new THREE.MeshStandardMaterial({ color: 0x2b1205 }));
+    door.position.set(0, 0.24, 0.46);
 
-  if (st.hat) {
-    // Pirate Tricorne Hat
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 3), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
-    brim.position.y = 1.42;
-    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.21, 10, 8), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
-    crown.position.y = 1.45;
+    // Side Stacked Logs or Barrels
+    const prop = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.32, 8), woodMat);
+    prop.position.set(0.62, 0.18, 0.2);
+
+    grp.add(walls, roof, door, prop);
+  }
+  return grp;
+}
+
+function createPalmTree(scale = 1) {
+  const tree = new THREE.Group();
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b3e1e, roughness: 0.9 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d6a1e, roughness: 0.65, side: THREE.DoubleSide });
+
+  // Segmented Curved Trunk
+  let curY = 0, curX = 0;
+  for (let s = 0; s < 5; s++) {
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.08 - s * 0.008, 0.11 - s * 0.008, 0.42, 7), trunkMat);
+    seg.position.set(curX, curY + 0.2, 0);
+    seg.rotation.z = -0.08 * s;
+    seg.castShadow = true;
+    tree.add(seg);
+    curY += 0.38;
+    curX += 0.04 * s;
+  }
+
+  // Drooping Palm Fronds
+  for (let f = 0; f < 7; f++) {
+    const ang = (f / 7) * Math.PI * 2;
+    const frond = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.15, 4), leafMat);
+    frond.position.set(curX + Math.cos(ang) * 0.45, curY - 0.05, Math.sin(ang) * 0.45);
+    frond.rotation.z = Math.PI * 0.42;
+    frond.rotation.y = -ang;
+    tree.add(frond);
+  }
+
+  tree.scale.setScalar(scale);
+  return tree;
+}
+
+function createPirateCharacter(role) {
+  const grp = new THREE.Group();
+  const cfg = {
+    buccaneer:    { coat: 0x1e40af, sash: 0xdc2626, hat: 'tricorne', scale: 0.92 },
+    gunner:       { coat: 0x166534, sash: 0xd97706, hat: 'bandana',  scale: 0.92 },
+    captainGuard: { coat: 0x991b1b, sash: 0xeab308, hat: 'tricorne', scale: 1.08 },
+    settler:      { coat: 0xb45309, sash: 0xfef3c7, hat: 'bandana',  scale: 0.72 }
+  }[role] || { coat: 0x1e40af, sash: 0xdc2626, hat: 'tricorne', scale: 0.9 };
+
+  const coatMat = new THREE.MeshStandardMaterial({ color: cfg.coat, roughness: 0.55 });
+  const sashMat = new THREE.MeshStandardMaterial({ color: cfg.sash, roughness: 0.4 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: 0xe0ac69, roughness: 0.65 });
+  const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
+
+  // Legs
+  const legGeo = new THREE.CylinderGeometry(0.06, 0.05, 0.42, 7);
+  const legL = new THREE.Mesh(legGeo, bootMat); legL.position.set(-0.11, 0.21, 0);
+  const legR = new THREE.Mesh(legGeo, bootMat); legR.position.set(0.11, 0.21, 0);
+
+  // Coat Torso + Belt
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.27, 0.62, 10), coatMat);
+  torso.position.y = 0.68; torso.castShadow = true;
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.25, 0.11, 10), sashMat);
+  belt.position.y = 0.54;
+
+  // Head
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 12), skinMat);
+  head.position.y = 1.15; head.castShadow = true;
+
+  grp.add(legL, legR, torso, belt, head);
+
+  if (cfg.hat === 'tricorne') {
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.04, 3), bootMat);
+    brim.position.y = 1.3;
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), bootMat);
+    crown.position.y = 1.33;
     grp.add(brim, crown);
-  } else if (!st.undead) {
-    // Bandana for Settler Worker
-    const bandana = new THREE.Mesh(new THREE.SphereGeometry(0.23, 10, 8), sashMat);
-    bandana.position.y = 1.29;
+  } else {
+    const bandana = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), sashMat);
+    bandana.position.y = 1.18;
     grp.add(bandana);
   }
 
   // Arms
-  const armGeo = new THREE.CylinderGeometry(0.07, 0.06, 0.48, 8);
-  const armL = new THREE.Mesh(armGeo, coatMat); armL.position.set(-0.34, 0.78, 0);
-  const armR = new THREE.Mesh(armGeo, coatMat); armR.position.set(0.34, 0.82, 0.15); armR.rotation.x = -0.6;
+  const armGeo = new THREE.CylinderGeometry(0.055, 0.05, 0.42, 7);
+  const armL = new THREE.Mesh(armGeo, coatMat); armL.position.set(-0.29, 0.74, 0);
+  const armR = new THREE.Mesh(armGeo, coatMat); armR.position.set(0.29, 0.78, 0.12); armR.rotation.x = -0.6;
   grp.add(armL, armR);
 
-  // Cargo Crate for Settlers OR Cutlass for Soldiers
   if (role === 'settler') {
-    const crate = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.24, 0.28),
-      new THREE.MeshStandardMaterial({ color: 0x92400e })
-    );
-    crate.position.set(0, 0.82, 0.32);
+    const crate = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.24), new THREE.MeshStandardMaterial({ map: TEX.wood }));
+    crate.position.set(0, 0.78, 0.28);
     grp.add(crate);
   } else {
-    const blade = new THREE.Mesh(
-      new THREE.BoxGeometry(0.05, 0.68, 0.1),
-      new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.9, roughness: 0.15 })
+    const sword = new THREE.Mesh(
+      new THREE.BoxGeometry(0.04, 0.62, 0.09),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.9, roughness: 0.15 })
     );
-    blade.position.set(0.36, 0.92, 0.45);
-    blade.rotation.x = Math.PI * 0.35;
-    grp.add(blade);
+    sword.position.set(0.3, 0.88, 0.4); sword.rotation.x = Math.PI * 0.35;
+    grp.add(sword);
   }
 
-  grp.scale.setScalar(st.scale);
-  grp.userData = { armR, phase: Math.random() * 6 };
+  grp.scale.setScalar(cfg.scale);
+  grp.userData = { legL, legR, armR, phase: Math.random() * 6 };
   return grp;
-}
-
-// --- Shipwreck Pirate Headquarters (Like the centerpiece in your image) ---
-function createPirateShipwreckHQ() {
-  const hq = new THREE.Group();
-  const darkWood = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.8 });
-  const trimWood = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.6 });
-  const sailCloth = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7, side: THREE.DoubleSide });
-
-  // Tilted Ship Hull
-  const hull = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.95, 3.6), darkWood);
-  hull.position.set(0, 0.65, 0);
-  hull.rotation.z = 0.16;
-  hull.castShadow = true;
-
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 1.4), trimWood);
-  cabin.position.set(0, 1.35, -0.8);
-  cabin.rotation.z = 0.12;
-  cabin.castShadow = true;
-
-  // Main Mast & Tattered Sails
-  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 3.6, 8), darkWood);
-  mast.position.set(0, 2.2, 0.3);
-  mast.rotation.z = 0.12;
-
-  const sail = new THREE.Mesh(new THREE.ConeGeometry(1.35, 1.6, 5, 1, true), sailCloth);
-  sail.position.set(0, 2.5, 0.3);
-  sail.rotation.z = 0.12;
-
-  // Pirate Flag on Top
-  const flag = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.35, 0.65), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
-  flag.position.set(-0.2, 3.85, 0.3);
-
-  // Wooden Porch & Stairs
-  const porch = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.15, 0.9), trimWood);
-  porch.position.set(0, 0.45, 2.0);
-
-  hq.add(hull, cabin, mast, sail, flag, porch);
-  return hq;
 }
 
 class PirateSettlersGame {
@@ -418,7 +669,7 @@ class PirateSettlersGame {
     this.camPreset = 0;
 
     this.islands = [
-      { name: "أبو علي (المستوطنة)", good: "أخشاب ولؤلؤ", buy: 35, sell: 65, owner: "player", pos: [0, 19], size: 5.2 },
+      { name: "أبو علي (المستوطنة)", good: "أخشاب ولؤلؤ", buy: 35, sell: 65, owner: "player", pos: [0, 19], size: 5.6 },
       { name: "جزيرة جنة", good: "ساج فاخر", buy: 30, sell: 55, owner: null, pos: [12, 15], size: 2.5 },
       { name: "جزيرة الأمهات", good: "عسل جبلي", buy: 50, sell: 85, owner: null, pos: [19, 6], size: 2.4 },
       { name: "أم القماري", good: "ريش نادر", buy: 60, sell: 105, owner: null, pos: [18, -6], size: 2.3 },
@@ -434,7 +685,6 @@ class PirateSettlersGame {
 
     this.settlers = [];
     this.soldiers = [];
-    this.enemies = [];
     this.buildingsList = [];
 
     this.initThree();
@@ -450,11 +700,10 @@ class PirateSettlersGame {
 
   initThree() {
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x0c2238, 0.0075);
+    this.scene.fog = new THREE.FogExp2(0x0c243c, 0.0065);
 
-    this.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 400);
-    // Isometric Settlers-style angle overlooking the main pirate island
-    this.camera.position.set(0, 15, 31);
+    this.camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 400);
+    this.camera.position.set(0, 13.5, 29.5);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
@@ -462,21 +711,21 @@ class PirateSettlersGame {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.18;
+    this.renderer.toneMappingExposure = 1.22;
     document.getElementById('canvas-container').appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.target.set(0, 0.5, 18.5);
+    this.controls.target.set(0, 0.6, 18.8);
     this.controls.enableDamping = true;
     this.controls.maxPolarAngle = Math.PI * 0.44;
-    this.controls.minDistance = 8;
-    this.controls.maxDistance = 65;
+    this.controls.minDistance = 7;
+    this.controls.maxDistance = 68;
 
-    const hemi = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.95);
+    const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 1.0);
     this.scene.add(hemi);
 
-    const sun = new THREE.DirectionalLight(0xfffbeb, 2.3);
-    sun.position.set(22, 38, 26);
+    const sun = new THREE.DirectionalLight(0xfffbeb, 2.4);
+    sun.position.set(22, 38, 28);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     const d = 32;
@@ -488,12 +737,12 @@ class PirateSettlersGame {
   initOcean() {
     this.oceanUniforms = {
       uTime: { value: 0 },
-      uTurquoise: { value: new THREE.Color(0x06b6d4) },
-      uDeepSea: { value: new THREE.Color(0x03314b) },
-      uBermuda: { value: new THREE.Color(0x1e1035) }
+      uTurquoise: { value: new THREE.Color(0x0891b2) },
+      uDeepSea: { value: new THREE.Color(0x042f49) },
+      uBermuda: { value: new THREE.Color(0x1b0f33) }
     };
 
-    const geo = new THREE.PlaneGeometry(240, 240, 140, 140);
+    const geo = new THREE.PlaneGeometry(250, 250, 150, 150);
     geo.rotateX(-Math.PI / 2);
 
     const mat = new THREE.ShaderMaterial({
@@ -504,7 +753,8 @@ class PirateSettlersGame {
         varying float vH;
         void main() {
           vec4 wp = modelMatrix * vec4(position, 1.0);
-          float w = sin(wp.x * 0.4 + uTime * 2.0) * cos(wp.z * 0.4 + uTime * 1.5) * 0.22;
+          float w = sin(wp.x * 0.45 + uTime * 2.1) * cos(wp.z * 0.45 + uTime * 1.6) * 0.22
+                  + sin((wp.x - wp.z) * 0.8 + uTime * 2.8) * 0.08;
           wp.y += w;
           vH = w;
           vWPos = wp.xyz;
@@ -521,11 +771,11 @@ class PirateSettlersGame {
         void main() {
           float dist = length(vWPos.xz);
           float bermuda = smoothstep(10.5, 4.0, dist);
-          float ring = smoothstep(6.5, 1.5, abs(dist - 18.5));
-          vec3 col = mix(uDeepSea, uTurquoise, ring * 0.8);
-          col = mix(col, uBermuda, bermuda * 0.9);
-          float foam = smoothstep(0.14, 0.25, vH);
-          col = mix(col, vec3(0.9, 0.98, 1.0), foam * 0.35);
+          float ring = smoothstep(7.0, 1.2, abs(dist - 18.8));
+          vec3 col = mix(uDeepSea, uTurquoise, ring * 0.82);
+          col = mix(col, uBermuda, bermuda * 0.92);
+          float foam = smoothstep(0.14, 0.26, vH);
+          col = mix(col, vec3(0.92, 0.99, 1.0), foam * 0.4);
           gl_FragColor = vec4(col, 0.96);
         }
       `,
@@ -537,13 +787,13 @@ class PirateSettlersGame {
   initBermudaCenter() {
     this.bermudaGroup = new THREE.Group();
     const rock = new THREE.Mesh(
-      new THREE.DodecahedronGeometry(2.3, 1),
-      new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.9 })
+      new THREE.DodecahedronGeometry(2.4, 1),
+      new THREE.MeshStandardMaterial({ map: TEX.stone, color: 0x312e81, roughness: 0.9 })
     );
     rock.position.y = 0.5;
     const skull = new THREE.Mesh(
       new THREE.SphereGeometry(1.05, 14, 14),
-      new THREE.MeshStandardMaterial({ color: 0xd8b4fe, roughness: 0.4 })
+      new THREE.MeshStandardMaterial({ color: 0xe9d5ff, roughness: 0.4 })
     );
     skull.position.y = 2.5;
     this.bermudaGroup.add(rock, skull);
@@ -551,32 +801,59 @@ class PirateSettlersGame {
   }
 
   initWorldIslands() {
-    const sandMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.85 });
-    const grassMat = new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.85 });
-    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f });
-    const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d });
+    const sandMat = new THREE.MeshStandardMaterial({ map: TEX.sand, roughness: 0.85 });
+    const grassMat = new THREE.MeshStandardMaterial({ map: TEX.grass, roughness: 0.82 });
+    const rockMat = new THREE.MeshStandardMaterial({ map: TEX.stone, roughness: 0.9 });
 
     this.islands.forEach((isl, idx) => {
       const grp = new THREE.Group();
       grp.position.set(isl.pos[0], 0, isl.pos[1]);
 
-      const sand = new THREE.Mesh(new THREE.CylinderGeometry(isl.size * 0.92, isl.size * 1.18, 0.55, 24), sandMat);
+      // Organic Deformed Island Sand & Grass Terrain
+      const sandGeo = new THREE.CylinderGeometry(isl.size * 0.94, isl.size * 1.2, 0.55, 32);
+      const sPos = sandGeo.attributes.position;
+      for (let i = 0; i < sPos.count; i++) {
+        const vx = sPos.getX(i), vz = sPos.getZ(i);
+        const angle = Math.atan2(vz, vx);
+        const wobble = 1 + Math.sin(angle * 5 + idx) * 0.08 + Math.cos(angle * 3) * 0.06;
+        sPos.setX(i, vx * wobble);
+        sPos.setZ(i, vz * wobble);
+      }
+      sandGeo.computeVertexNormals();
+      const sand = new THREE.Mesh(sandGeo, sandMat);
       sand.position.y = 0.12; sand.receiveShadow = true;
 
-      const grass = new THREE.Mesh(new THREE.CylinderGeometry(isl.size * 0.78, isl.size * 0.9, 0.35, 24), grassMat);
+      const grassGeo = new THREE.CylinderGeometry(isl.size * 0.8, isl.size * 0.92, 0.36, 32);
+      const gPos = grassGeo.attributes.position;
+      for (let i = 0; i < gPos.count; i++) {
+        const vx = gPos.getX(i), vz = gPos.getZ(i);
+        const angle = Math.atan2(vz, vx);
+        const wobble = 1 + Math.sin(angle * 5 + idx) * 0.07;
+        gPos.setX(i, vx * wobble);
+        gPos.setZ(i, vz * wobble);
+      }
+      grassGeo.computeVertexNormals();
+      const grass = new THREE.Mesh(grassGeo, grassMat);
       grass.position.y = 0.45; grass.receiveShadow = true;
+
       grp.add(sand, grass);
 
-      // Palm Trees around perimeter
-      const trees = idx === 0 ? 10 : 3;
-      for (let i = 0; i < trees; i++) {
-        const a = (i / trees) * Math.PI * 2 + 0.4;
-        const r = isl.size * (idx === 0 ? 0.68 : 0.5);
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 1.5, 6), trunkMat);
-        trunk.position.set(Math.cos(a) * r, 1.2, Math.sin(a) * r);
-        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.7, 0.65, 7), leafMat);
-        crown.position.set(Math.cos(a) * r, 1.95, Math.sin(a) * r);
-        grp.add(trunk, crown);
+      // Coastal Rocks & Detailed Palm Trees
+      const palmCount = idx === 0 ? 11 : 3;
+      for (let p = 0; p < palmCount; p++) {
+        const a = (p / palmCount) * Math.PI * 2 + 0.35;
+        const r = isl.size * (idx === 0 ? 0.74 : 0.52);
+        const palm = createPalmTree(idx === 0 ? 0.95 : 0.78);
+        palm.position.set(Math.cos(a) * r, 0.6, Math.sin(a) * r);
+        palm.rotation.y = a;
+        grp.add(palm);
+
+        if (p % 2 === 0) {
+          const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), rockMat);
+          rock.position.set(Math.cos(a + 0.2) * (r * 1.15), 0.38, Math.sin(a + 0.2) * (r * 1.15));
+          rock.castShadow = true;
+          grp.add(rock);
+        }
       }
 
       this.scene.add(grp);
@@ -584,68 +861,91 @@ class PirateSettlersGame {
   }
 
   initSettlementDetails() {
-    const basePos = this.islands[0].pos; // [0, 19]
+    const bx = this.islands[0].pos[0];
+    const bz = this.islands[0].pos[1];
 
-    // 1. Shipwreck Pirate HQ in the center of Abu Ali Island
-    const hq = createPirateShipwreckHQ();
-    hq.position.set(basePos[0], 0.55, basePos[1] - 0.4);
+    // 1. Detailed Shipwreck Pirate HQ
+    const hq = createShipwreckHQ();
+    hq.position.set(bx, 0.55, bz - 0.5);
     this.scene.add(hq);
 
-    // 2. Winding Dirt Roads (Like Settlers New Allies)
-    const roadMat = new THREE.MeshStandardMaterial({ color: 0xd6b483, roughness: 0.95 });
-    const roadNodes = [
-      [0, 19], [-1.8, 19.8], [-2.5, 21.2], [1.6, 19.6], [2.4, 21.0], [0, 21.8]
+    // 2. Winding Cobblestone / Dirt Roads
+    const roadMat = new THREE.MeshStandardMaterial({ map: TEX.road, roughness: 0.95 });
+    const pathCoords = [
+      [0, 19.2], [-1.3, 19.8], [-2.4, 20.6], [-2.1, 21.8],
+      [1.2, 19.7], [2.3, 20.5], [1.9, 21.7], [0, 21.5]
     ];
-    roadNodes.forEach(([rx, rz]) => {
-      const patch = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.08, 12), roadMat);
-      patch.position.set(rx, 0.62, rz);
-      patch.receiveShadow = true;
-      this.scene.add(patch);
+    pathCoords.forEach(([px, pz]) => {
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.06, 14), roadMat);
+      seg.position.set(px, 0.63, pz);
+      seg.receiveShadow = true;
+      this.scene.add(seg);
     });
 
-    // 3. Wooden Territory Boundary Stakes (Like the orange/wood stakes in the screenshot)
-    const stakeMat = new THREE.MeshStandardMaterial({ color: 0xb45309 });
-    for (let i = 0; i < 24; i++) {
-      const ang = (i / 24) * Math.PI * 2;
-      const stake = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.45, 5), stakeMat);
-      stake.position.set(basePos[0] + Math.cos(ang) * 4.1, 0.72, basePos[1] + Math.sin(ang) * 4.1);
-      stake.rotation.z = (Math.random() - 0.5) * 0.2;
+    // 3. Initial Pre-built Settlement Buildings around the paths
+    const starters = [
+      { id: 'hut', x: -2.4, z: 20.4 },
+      { id: 'lumber', x: 2.4, z: 20.3 },
+      { id: 'tavern', x: -1.8, z: 22.1 }
+    ];
+    starters.forEach(st => {
+      const b = createSettlementBuilding(st.id);
+      b.position.set(st.x, 0.62, st.z);
+      b.lookAt(bx, 0.62, bz);
+      this.scene.add(b);
+      this.buildingsList.push({ id: st.id, mesh: b });
+    });
+
+    // 4. Territory Boundary Stakes around Abu Ali
+    const stakeMat = new THREE.MeshStandardMaterial({ map: TEX.wood });
+    for (let i = 0; i < 28; i++) {
+      const ang = (i / 28) * Math.PI * 2;
+      const stake = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.48, 6), stakeMat);
+      stake.position.set(bx + Math.cos(ang) * 4.5, 0.68, bz + Math.sin(ang) * 4.5);
+      stake.rotation.z = (Math.random() - 0.5) * 0.25;
       this.scene.add(stake);
     }
 
-    // 4. Busy Pirate Settlers walking back & forth carrying crates
-    for (let s = 0; s < 5; s++) {
-      const settler = createPirateUnit('settler');
-      const ang = (s / 5) * Math.PI * 2;
-      settler.position.set(basePos[0] + Math.cos(ang) * 1.8, 0.62, basePos[1] + Math.sin(ang) * 1.8);
+    // 5. Busy Pirate Settlers walking on paths
+    for (let s = 0; s < 6; s++) {
+      const settler = createPirateCharacter('settler');
+      const ang = (s / 6) * Math.PI * 2;
+      settler.position.set(bx + Math.cos(ang) * 1.9, 0.63, bz + Math.sin(ang) * 1.9);
       this.scene.add(settler);
-      this.settlers.push({ mesh: settler, angle: ang, radius: 1.5 + (s % 2) * 0.9, speed: 0.35 + s * 0.06 });
+      this.settlers.push({ mesh: settler, angle: ang, radius: 1.6 + (s % 2) * 0.85, speed: 0.35 + s * 0.05 });
     }
 
-    // 5. Initial Pirate Guards & Player Ship
-    this.spawnSoldier('buccaneer', -1.2, 21.5);
-    this.spawnSoldier('gunner', 1.2, 21.5);
+    // 6. Pirate Guards & Detailed Sailing Ship
+    this.spawnSoldier('buccaneer', -0.9, 21.6);
+    this.spawnSoldier('gunner', 0.9, 21.6);
 
-    this.playerShip = this.createShip(0x1e3a8a, 0xfef3c7);
-    this.playerShip.position.set(0, 0.1, 13.5);
+    this.playerShip = this.createDetailedShip(0x451a03, TEX.sail);
+    this.playerShip.position.set(0, 0.1, 13.0);
     this.scene.add(this.playerShip);
   }
 
-  createShip(hullCol, sailCol) {
+  createDetailedShip(hullCol, sailTex) {
     const s = new THREE.Group();
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.55, 2.8), new THREE.MeshStandardMaterial({ color: hullCol }));
-    hull.position.y = 0.25;
-    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4), new THREE.MeshStandardMaterial({ color: 0x78350f }));
-    mast.position.y = 1.6;
-    const sail = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.4), new THREE.MeshStandardMaterial({ color: sailCol, side: THREE.DoubleSide }));
-    sail.position.set(0, 1.8, 0.15);
-    s.add(hull, mast, sail);
+    const hullMat = new THREE.MeshStandardMaterial({ map: TEX.wood, color: hullCol, roughness: 0.7 });
+    const sailMat = new THREE.MeshStandardMaterial({ map: sailTex, side: THREE.DoubleSide });
+
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.58, 2.9), hullMat);
+    hull.position.y = 0.25; hull.castShadow = true;
+    const bow = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.1, 4), hullMat);
+    bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4;
+    bow.position.set(0, 0.25, 1.9);
+
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.5), hullMat);
+    mast.position.y = 1.65;
+    const sail = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.45), sailMat);
+    sail.position.set(0, 1.85, 0.16);
+    s.add(hull, bow, mast, sail);
     return s;
   }
 
   spawnSoldier(role, x, z) {
-    const mesh = createPirateUnit(role);
-    mesh.position.set(x, 0.62, z);
+    const mesh = createPirateCharacter(role);
+    mesh.position.set(x, 0.63, z);
     this.scene.add(mesh);
     this.soldiers.push({ mesh, role });
     this.updateHUD();
@@ -700,26 +1000,33 @@ class PirateSettlersGame {
       this.stone -= bItem.stone;
       bItem.count++;
 
-      const ang = this.buildingsList.length * 0.95 + 0.5;
-      const bx = Math.cos(ang) * 2.5;
-      const bz = 19 + Math.sin(ang) * 2.5;
-      const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(0.95, id === 'tower' ? 1.8 : 0.75, 0.95),
-        new THREE.MeshStandardMaterial({ color: id === 'quarry' ? 0x64748b : 0xb45309 })
-      );
-      mesh.position.set(bx, id === 'tower' ? 1.4 : 0.95, bz);
-      mesh.castShadow = true;
-      this.scene.add(mesh);
-      this.buildingsList.push({ id, mesh });
+      const ang = this.buildingsList.length * 0.85 + 0.4;
+      const bx = Math.cos(ang) * 2.8;
+      const bz = 19 + Math.sin(ang) * 2.8;
 
-      if (id === 'hut') {
-        const s = createPirateUnit('settler');
-        s.position.set(bx, 0.62, bz);
-        this.scene.add(s);
-        this.settlers.push({ mesh: s, angle: ang, radius: 2.2, speed: 0.45 });
+      if (id === 'road') {
+        const road = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.65, 0.75, 0.06, 14),
+          new THREE.MeshStandardMaterial({ map: TEX.road, roughness: 0.95 })
+        );
+        road.position.set(bx * 0.75, 0.63, 19 + Math.sin(ang) * 2.1);
+        this.scene.add(road);
+      } else {
+        const mesh = createSettlementBuilding(id);
+        mesh.position.set(bx, 0.62, bz);
+        mesh.lookAt(0, 0.62, 19);
+        this.scene.add(mesh);
+        this.buildingsList.push({ id, mesh });
       }
 
-      this.showToast(`تم تشييد ${bItem.name}!`);
+      if (id === 'hut') {
+        const s = createPirateCharacter('settler');
+        s.position.set(bx, 0.63, bz);
+        this.scene.add(s);
+        this.settlers.push({ mesh: s, angle: ang, radius: 2.3, speed: 0.42 });
+      }
+
+      this.showToast(`تم بناء ${bItem.name}!`);
       this.renderDock();
       this.updateHUD();
       return;
@@ -734,7 +1041,7 @@ class PirateSettlersGame {
       this.gold -= mItem.gold;
       this.food -= mItem.food;
       mItem.count++;
-      this.spawnSoldier(id, (Math.random() - 0.5) * 3, 21 + Math.random());
+      this.spawnSoldier(id, (Math.random() - 0.5) * 3.2, 21.2 + Math.random());
       this.showToast(`انضم ${mItem.name} إلى طاقمك!`);
       this.renderDock();
       this.updateHUD();
@@ -750,7 +1057,7 @@ class PirateSettlersGame {
     const nextIdx = (this.currentIsland + steps) % this.islands.length;
     const dest = this.islands[nextIdx].pos;
     const sx = this.playerShip.position.x, sz = this.playerShip.position.z;
-    const ex = dest[0] * 0.78, ez = dest[1] * 0.78;
+    const ex = dest[0] * 0.76, ez = dest[1] * 0.76;
     this.playerShip.lookAt(ex, 0.1, ez);
 
     let p = 0;
@@ -777,7 +1084,7 @@ class PirateSettlersGame {
       <div class="trade-row">
         <div>
           <div style="font-weight:800;">تجارة ${isl.good}</div>
-          <div style="font-size:0.75rem; color:#94a3b8;">ربح الصفقة المباشر: +${isl.sell - isl.buy} ريال</div>
+          <div style="font-size:0.78rem; color:#94a3b8;">ربح الصفقة المباشر: +${isl.sell - isl.buy} ريال</div>
         </div>
         <button class="btn-sm" style="background:var(--success); color:#fff;" onclick="window.game.quickTrade(${idx})">مضاربة (+${isl.sell - isl.buy})</button>
       </div>
@@ -811,8 +1118,8 @@ class PirateSettlersGame {
   cycleCamera() {
     this.camPreset = (this.camPreset + 1) % 3;
     if (this.camPreset === 0) {
-      this.camera.position.set(0, 15, 31);
-      this.controls.target.set(0, 0.5, 18.5);
+      this.camera.position.set(0, 13.5, 29.5);
+      this.controls.target.set(0, 0.6, 18.8);
     } else if (this.camPreset === 1) {
       this.camera.position.set(0, 38, 42);
       this.controls.target.set(0, 0, 0);
@@ -843,31 +1150,29 @@ class PirateSettlersGame {
   drawMinimap() {
     const cv = document.getElementById('minimap-canvas');
     const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#082038';
-    ctx.fillRect(0, 0, 148, 148);
+    ctx.fillStyle = '#071c30';
+    ctx.fillRect(0, 0, 154, 154);
 
-    // Bermuda Triangle center
     ctx.strokeStyle = '#a855f7';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(74, 58); ctx.lineTo(88, 84); ctx.lineTo(60, 84); ctx.closePath();
+    ctx.moveTo(77, 60); ctx.lineTo(92, 88); ctx.lineTo(62, 88); ctx.closePath();
     ctx.stroke();
 
-    // 12 Islands
     this.islands.forEach((isl, idx) => {
-      const mx = 74 + isl.pos[0] * 2.8;
-      const my = 74 + isl.pos[1] * 2.8;
+      const mx = 77 + isl.pos[0] * 2.9;
+      const my = 77 + isl.pos[1] * 2.9;
       ctx.fillStyle = isl.owner === 'player' ? '#22c55e' : '#eab308';
       ctx.beginPath();
-      ctx.arc(mx, my, idx === 0 ? 5.5 : 3.2, 0, Math.PI * 2);
+      ctx.arc(mx, my, idx === 0 ? 6 : 3.4, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // Player Ship Marker
     if (this.playerShip) {
-      const sx = 74 + this.playerShip.position.x * 2.8;
-      const sz = 74 + this.playerShip.position.z * 2.8;
+      const sx = 77 + this.playerShip.position.x * 2.9;
+      const sz = 77 + this.playerShip.position.z * 2.9;
       ctx.fillStyle = '#38bdf8';
-      ctx.beginPath(); ctx.arc(sx, sz, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sz, 3.8, 0, Math.PI * 2); ctx.fill();
     }
   }
 
@@ -883,7 +1188,6 @@ class PirateSettlersGame {
       this.renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Resource production loop (Settlers economy)
     setInterval(() => {
       const lumbers = this.buildingsList.filter(b => b.id === 'lumber').length;
       const quarries = this.buildingsList.filter(b => b.id === 'quarry').length;
@@ -902,20 +1206,25 @@ class PirateSettlersGame {
     const t = performance.now() * 0.001;
 
     this.oceanUniforms.uTime.value = t;
-
     if (this.bermudaGroup) this.bermudaGroup.rotation.y = t * 0.3;
 
-    // Move Busy Pirate Settlers along settlement paths
+    // Walking Settlers Animation
     this.settlers.forEach(s => {
       s.angle += s.speed * 0.015;
       const nx = Math.cos(s.angle) * s.radius;
       const nz = 19 + Math.sin(s.angle) * s.radius;
-      s.mesh.lookAt(nx, 0.62, nz);
-      s.mesh.position.set(nx, 0.62 + Math.abs(Math.sin(t * 8 + s.angle)) * 0.05, nz);
+      s.mesh.lookAt(nx, 0.63, nz);
+      s.mesh.position.set(nx, 0.63 + Math.abs(Math.sin(t * 9 + s.angle)) * 0.04, nz);
+      const ud = s.mesh.userData;
+      if (ud.legL && ud.legR) {
+        ud.legL.rotation.x = Math.sin(t * 9 + ud.phase) * 0.45;
+        ud.legR.rotation.x = -Math.sin(t * 9 + ud.phase) * 0.45;
+      }
     });
 
     if (this.playerShip) {
       this.playerShip.position.y = 0.1 + Math.sin(t * 3) * 0.07;
+      this.playerShip.rotation.z = Math.sin(t * 2.2) * 0.04;
     }
 
     this.controls.update();
